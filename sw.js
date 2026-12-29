@@ -1,5 +1,5 @@
 // 오프라인: 앱은 미리 담아 두고, 화면은 새 버전을 먼저 찾는다
-const C = 'sh-a4f371ca3c', CORE = ['./', 'app.js?v=a4f371ca3c', 'fonts.css?v=a4f371ca3c', 'manifest.webmanifest', 'icon-192.png'];
+const C = 'sh-e4ff38e9e2', CORE = ['./', 'app.js?v=e4ff38e9e2', 'fonts.css?v=e4ff38e9e2', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('sh-') && x !== C && x !== 'sh-fonts').map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
